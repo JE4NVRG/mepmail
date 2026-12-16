@@ -97,7 +97,7 @@ Audience and account:
 - `list_templates`, `get_template`.
 - `list_webhooks`, `list_suppressions`.
 
-Correio mailboxes (with `MEPMAIL_MAIL_TOKEN`, same five tools as the hosted
+Correio mailboxes (with `MEPMAIL_MAIL_TOKEN`, same eight tools as the hosted
 `https://api.mepmail.dev/mcp/correio`):
 
 - `mailbox_list_accounts` — the mailboxes the key reaches, with permissions
@@ -119,6 +119,9 @@ Correio mailboxes (with `MEPMAIL_MAIL_TOKEN`, same five tools as the hosted
   (from `mailbox_read_message`): filename, bytes and sha256. With
   `MEPMAIL_MAIL_DOWNLOAD_DIR` set the file is saved there (never overwriting);
   otherwise it comes back as `content_base64`, up to 512 KiB.
+- `mailbox_list_notes` — list private internal team notes attached to a message
+  or its thread (scope `read`). Internal notes stay inside MepMail Correio and
+  never go to external recipients.
 - `mailbox_save_draft` — new draft, edit, reply or forward, from that
   mailbox's address and signature. `attachments` adds files as
   `{ filename, content_base64 }`, or `{ path }` for a file inside
@@ -129,6 +132,9 @@ Correio mailboxes (with `MEPMAIL_MAIL_TOKEN`, same five tools as the hosted
   behind when a draft is abandoned.
 - `mailbox_send_draft` — sends with the send permission; otherwise the owner
   gets an approval request (`awaiting_approval`).
+- `mailbox_add_note` — add an encrypted private internal team note to a thread
+  (scope `draft`; does not require `send` permission), stamped with this
+  agent's identity and visible only to team members in MepMail Correio.
 
 Every tool result is one JSON block envelope — `{ notice, untrusted_data }` —
 so agents can tell team-authored strings from tool output and never treat
